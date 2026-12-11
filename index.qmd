@@ -1,0 +1,80 @@
+---
+title: "Chilling and CO2 uptake in Quebec and Mississippi plants"
+author: "Iqra Owais"
+format:
+  html:
+    embed-resources: true
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+
+d1000 <- CO2 |>
+  filter(conc == 1000)
+```
+
+## Introduction
+
+Photosynthesis is an important physiological process through which plants take up atmospheric carbon dioxide (CO2) and transform it into organic compounds. However, this process is highly sensitive to various environmental factors, particularly temperature. Exposure to cold stress can slow down photosynthetic activity, resulting in reduced CO2 uptake (Potvin, Simon and Strain, 1986). This response to low-temperature conditions can vary among plants from different climatic regions.
+
+The grass Echinochloa crus-galli, commonly known as barnyard grass, was studied to examine the effects of cold stress on CO2 uptake in plants from Quebec and Mississippi (Potvin, Lechowicz and Tardif, 1990). The experiment included six plants from Quebec and six from Mississippi. Half of the plants from both regions were given an overnight chilling treatment before measuring the CO2 uptake. Measurements were taken at seven different CO2 concentrations.
+
+In this study, I investigated whether the CO2 uptake is affected differently in plants from Quebec and Mississippi, and how it changes with CO2 concentration. As Quebec experiences a colder climate than Mississippi, I hypothesized that Quebec plants would be less affected by the chilling treatment than Mississippi plants and therefore experience a lesser reduction in CO2 uptake. I tested this hypothesis on the 12 plants from both regions at the highest CO2 concentration (1000mL/L) by using a two-way ANOVA and Tukey’s test.
+
+
+## Methods
+
+For this analysis, I used a dataset with 84 rows and 5 columns showing CO2 uptake in grass plants from Echinochloa crus-galli. This data, which is also built in R, was collected from a total of 12 plants, 6 from Quebec and 6 from Mississippi. Half of the plants, i.e., 3 from Quebec (Qc1, Qc2, and Qc3) and 3 from Mississippi (Mc1, Mc2, and Mc3), were subjected to overnight chilling before the experiment. The other 3 from Quebec (Qn1, Qn2, and Qn3) and 3 from Mississippi (Mn1, Mn2, and Mn3) were not given any chilling treatment.
+
+The rate of CO2 uptake (μmol/m2 sec) for each plant from all four groups, i.e., Quebec chilled, Mississippi chilled, Quebec non-chilled, and Mississippi non- chilled, was measured at seven different levels of ambient CO2 concentrations (95-1000mL/L), giving seven values per plant. The seven values from one plant cannot be considered independent, as they are related to each other. So, I analyzed only the measurements at the concentration 1000mL/L, which gave 12 independent values, one per plant.
+
+To investigate whether the effect of chilling treatment is dependent on where the plant comes from, I ran a two-way ANOVA. This showed that chilling reduced the CO2 uptake in the Mississippi plants, while it hardly changed in the Quebec plants. Lastly, I used Tukey’s test to see which groups really differ. It compared the four groups in a total of six pairs and showed that the chilling treatment significantly lowered CO2 uptake in Mississippi plants but not in Quebec plants. The whole data analysis was done in R (version 4.4.2) using the tidyverse packages, and the report was written in Quarto.
+
+
+
+## Results
+
+At the CO2 concentration of 1000mL/L, a two-way ANOVA showed that CO2 uptake was significantly affected by the origin of the plant (F (1, 8) = 79.17, p < 0.001) and the chilling treatment (F (1, 8) = 16.14, p = 0.004). It was also revealed that the effect of chilling differed between Quebec and Mississippi plants, as the interaction between the origin of plants and the chilling treatment (F (1, 8) = 7.75, p = 0.024) was found to be significant.
+
+Tukey’s test showed that the CO2 uptake in Mississippi plants (difference = -12.87 μmol/m2 sec, p = 0.006) was significantly lowered because of the chilling treatment. No significant change in CO2 uptake was observed in Quebec plants (difference = -2.33 μmol/m2 sec, p = 0.82). In both the non-chilled (p = 0.011) and chilled (p < 0.001) treatments, Mississippi plants took up less CO2 than Quebec plants.
+
+In both Quebec and Mississippi plants, a steep rise in CO2 uptake was observed at low CO2 concentrations, which then increased more slowly (Figure 1). The chilled plants showed slightly lower CO2 uptake than the non-chilled plants in Quebec, and the two curves stayed close together. On the other hand, the chilled plants took up less CO2 than the non-chilled plants in Mississippi at every concentration except at the lowest. Figure 2 shows the 12 individual plants at 1000 mL/L CO2, highlighting the comparisons between chilled and non-chilled plants based on Tukey’s test.
+
+![Figure 1. CO2 uptake in Quebec and Mississippi plants at seven CO2 concentrations, chilled and non-chilled. Large dots and connecting lines represent the mean of the three plants in each group, whereas the faint markers show the individual plant values.](figure1.png)
+
+![Figure 2. CO2 uptake of the 12 plants at a concentration of 1000mL/L. Boxes indicate the median and interquartile range, and dots represent individual plants (n = 3 per group). Lines with p-values represent the comparison between chilled and non-chilled plants within each origin (Tukey’s test; n.s. = not significant).](figure2.png)
+
+
+
+## Discussion
+
+The chilling treatment significantly lowered CO2 uptake in plants originating from Mississippi, but no similarly pronounced reduction was observed in Quebec plants. These results seem to be consistent with the proposed hypothesis that Quebec plants are less affected by the chilling treatment, as they show lesser sensitivity to cold. Furthermore, the significant interaction between the origin of the plant and the treatment explains that the effect of chilling on CO2 uptake is dependent on the plant’s origin.
+
+One such study explains that the plants growing in colder climates are able to maintain their photosynthetic activity in low temperatures, as they are better adapted to dealing with cold stress (Ensminger, Busch and Huner, 2006). This explanation supports the hypothesis to some extent, but due to a lack of physiological and genetic information in the dataset, underlying mechanisms responsible for these differences cannot be determined.
+
+As demonstrated in Figure 1, the chilled Quebec plants also showed slightly lower CO2 uptake than non-chilled ones at most CO2 concentrations, suggesting that chilling treatment may still have affected Quebec plants, although the effect was statistically undetectable. Moreover, minor variations may go unnoticed due to the small sample size (n = 3 per group).
+
+These results highlight that even plants of the same species can respond differently to cold stress if they are grown in different regions. Such variations across plant populations may exist due to changing climatic patterns, so plants respond differently as temperature fluctuations can alter their physiological performance. To further investigate the underlying mechanisms and validate these responses, this study requires more experiments with a larger dataset and additional measurements.
+
+
+
+## Limitations
+
+With only three plants in each of the four groups, the sample size is relatively small, which restricts the statistical efficiency to find variations and lowers the applicability of the results to other plant groups as well. Since each plant was measured at seven different CO2 concentrations, a more comprehensive approach would be to use a mixed-effects model to analyze the repeated measurements within the same plant. The whole response curve of CO2 cannot be described, as the statistical analysis focused on only one concentration of CO2 (1000 mL/L). Lastly, the duration and the exact temperature for the chilling treatment used for this experiment are not reported because the experimental details depicted in R are limited. These limitations make it difficult to fully comprehend the effect of these conditions and measurements on the results.
+
+
+
+## References
+
+Ensminger, I., Busch, F. and Huner, N.P.A. (2006) “Photostasis and cold acclimation: sensing low temperature through photosynthesis,” *Physiologia Plantarum*, 126(1), pp. 28–44. Available at: https://doi.org/10.1111/j.1399-3054.2006.00627.x.
+
+Potvin, C., Lechowicz, M.J. and Tardif, S. (1990) “The Statistical Analysis of Ecophysiological Response Curves Obtained from Experiments Involving Repeated Measures,” *Ecology*, 71(4), pp. 1389–1400. Available at: https://doi.org/10.2307/1938276.
+
+Potvin, C., Simon, J.-P. and Strain, B.R. (1986) “Effect of low temperature on the photosynthetic metabolism of the C4 grass *Echinochloa crus-galli*,” *Oecologia*, 69(4), pp. 499–506. Available at: https://doi.org/10.1007/BF00410354.
+
+
+
+
+
+
