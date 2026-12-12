@@ -24,7 +24,7 @@ At 1000 mL/L, the chilling treatment significantly lowered CO2 uptake in Mississ
 
 ## Files
 
-- `01-explore.R`: exploratory R script
+- `analysis.R`: R script (ANOVA, Tukey's test, figures)
 - `figure1.png`, `figure2.png`: figures portrayed in the report
 - `index.html`: the rendered report
 - `index.qmd`: the report soure (Quarto)
